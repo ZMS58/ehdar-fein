@@ -67,7 +67,8 @@ document.getElementById("f").onsubmit=e=>{
 e.preventDefault();
 const s=e.target.t.value==="s",out=document.getElementById("out");
 const v=document.getElementById("n").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/imp/i,"").trim();
-const n=/^\d+$/.test(v)?+v:0,find=t=>t.find(r=>n>=r[0]&&n<=r[1]);
+const valid=/^\d+$/.test(v),n=valid?+v:0,alt=valid&&/^2\d{4}$/.test(v)?+v.slice(1):null;
+const find=t=>t.find(r=>n>=r[0]&&n<=r[1])||(alt!==null?t.find(r=>alt>=r[0]&&alt<=r[1]):undefined);
 const p=find(s?phyS:phy),a=find(s?anaS:ana);
 if(!p&&!a){out.innerHTML="<p><b>مش لاقيين الرقم ده 🤔 اتأكد من رقمك، وإنت عام ولا خاص.</b></p>";return}
 const c=[];
