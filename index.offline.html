@@ -87,7 +87,7 @@ out.innerHTML=c.sort((x,y)=>x.day-y.day).map(x=>x.html).join("")+(a?"":"<p>رق�
 };
 </script>
 <script>
-  window.goatcounter = { path: function (p) { return '/ehdar' + p } };
+  window.goatcounter = { path: function (p) { return p.indexOf('/ehdar-fein') === 0 ? p : '/ehdar-fein' + p } };
 </script>
 <script data-goatcounter="https://zms58.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
